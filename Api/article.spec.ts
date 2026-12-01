@@ -7,6 +7,20 @@ const USER_CREDENTIALS = {
   email: process.env.TEST_EMAIL || 'mudaseer30@gmail.com',
   password: process.env.TEST_PASSWORD || 'vaayoo123',
 };
+test.beforeAll('run before',async()=>{
+  console.log("before all")
+})
+
+test.afterAll('run after',async()=>{
+  console.log("after all")
+})
+
+test.beforeEach('before each test',async()=>{
+ console.log("before each test")
+})
+test.afterEach('before each test',async()=>{
+ console.log("after each test")
+})
 
 test('Create,update and delete an article', async ({ request }) => {
   const api = new ApiClient(request, BASE_URL);
@@ -18,6 +32,7 @@ test('Create,update and delete an article', async ({ request }) => {
     200
   );
   api.setToken(loginData.user.token);
+  console.log(loginData.user.token)
 
   // 2. Create a new article with unique data
   const articlePayload = {
@@ -50,4 +65,5 @@ test('Create,update and delete an article', async ({ request }) => {
 
   // 3. Delete the created article using its slug
    await api.delete(`/articles/${updated.article.slug}`, 204);
+   await api.delete(`/articles/${updated.article.slug}`, 404);
 });
