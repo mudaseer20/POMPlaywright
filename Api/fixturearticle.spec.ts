@@ -1,7 +1,7 @@
 import { test, expect } from './fixtureapi.js';
 import { ArticleResponse } from './types.js';
 
-test('Create, update and delete an article', async ({ api }) => {
+test('Create, update and delete an article using fixture', async ({ api }) => {
   // 1. Create a new article with unique data
   const articlePayload = {
     title: `Test Article ${Date.now()}`,

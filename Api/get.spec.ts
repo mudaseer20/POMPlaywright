@@ -26,7 +26,4 @@ test('validate pages',async({request})=>{
   expect(responsejson.articles.length).toBeLessThanOrEqual(10)
   expect(responsejson.articlesCount).toEqual(10)
 
-  
-  
-
 })
